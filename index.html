@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đinh Hiền Mai | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; }
+
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --space-deep: #07071a;
+      --space-mid: #0d0d2b;
+      --purple-deep: #5a1a7a;
+      --purple-mid: #8b3eb0;
+      --gold: #e8b830;
+      --gold-light: #f5d76e;
+      --star-white: #e8e8f0;
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.07);
+      --text-primary: #e8e8f0;
+      --text-secondary: #9090aa;
+      --card-bg: rgba(255,255,255,0.02);
+      --glow-gold: rgba(232,184,48,0.25);
+      --glow-purple: rgba(139,62,176,0.2);
+    }
+
+    [data-theme="light"] {
+      --space-deep: #f5f0ea;
+      --space-mid: #ece4da;
+      --purple-deep: #6a3d7a;
+      --purple-mid: #8b5fa0;
+      --gold: #b8860b;
+      --gold-light: #d4a843;
+      --star-white: #1a140e;
+      --glass-bg: rgba(255,255,255,0.8);
+      --glass-border: rgba(106,61,122,0.18);
+      --text-primary: #1a140e;
+      --text-secondary: #5c4f3f;
+      --card-bg: rgba(255,255,255,0.7);
+      --glow-gold: rgba(184,134,11,0.15);
+      --glow-purple: rgba(106,61,122,0.12);
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--space-deep);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      cursor: none;
+      transition: background 0.6s ease, color 0.6s ease;
+      min-height: 100vh;
+    }
+    a, button, input, textarea, .clickable, .theme-toggle, .hamburger, .contact-link, .resume-btn, .cert-card, .edu-node, .exp-item, .tarot-draw-btn, .tarot-ai-btn { cursor: none; }
+
+    h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; }
+
+    /* ===== NEBULA BACKGROUND ===== */
+    .nebula {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px);
+      opacity: 0.3; transition: opacity 0.6s;
+    }
+    [data-theme="light"] .nebula { opacity: 0.12; }
+    .nebula-1 { width: 700px; height: 700px; top: -200px; right: -200px; background: radial-gradient(circle, #8b3eb0, transparent); animation: nebulaDrift 30s ease-in-out infinite; }
+    .nebula-2 { width: 500px; height: 500px; bottom: -100px; left: -100px; background: radial-gradient(circle, #e8b830, transparent); animation: nebulaDrift 25s ease-in-out infinite reverse; }
+    .nebula-3 { width: 400px; height: 400px; top: 50%; left: 50%; background: radial-gradient(circle, #5a1a7a, transparent); animation: nebulaDrift 35s ease-in-out infinite; transform: translate(-50%, -50%); }
+    @keyframes nebulaDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.05); }
+      66% { transform: translate(-30px, 40px) scale(0.95); }
+    }
+    .nebula-3 { animation-name: nebulaPulse; }
+    @keyframes nebulaPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.15; }
+    }
+
+    /* ===== PLANETS ===== */
+    /* (removed unused planet/twinkle/particle styles) */
+
+    /* ===== STARFIELD CANVAS ===== */
+    /* ===== CURSOR ===== */
+    .cursor-star {
+      position: fixed; pointer-events: none; z-index: 99999;
+      width: 22px; height: 22px; transform: translate(-50%, -50%); transition: transform 0.15s ease;
+    }
+    .cursor-star svg { width: 100%; height: 100%; filter: drop-shadow(0 0 8px var(--gold)); }
+    .cursor-dot {
+      position: fixed; pointer-events: none; z-index: 99998;
+      width: 5px; height: 5px; background: var(--gold); border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px var(--gold), 0 0 24px var(--gold);
+      transition: width 0.15s, height 0.15s, background 0.15s;
+    }
+    .cursor-dot.active { width: 10px; height: 10px; background: var(--purple-mid); }
+    .trail {
+      position: fixed; pointer-events: none; z-index: 99997;
+      width: 3px; height: 3px; border-radius: 50%;
+      background: var(--gold); opacity: 0.5;
+      transform: translate(-50%, -50%); transition: opacity 0.4s;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 14px 40px; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7,7,26,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border); transition: background 0.5s, border-color 0.5s;
+    }
+    [data-theme="light"] nav { background: rgba(245,240,234,0.92); }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem; font-weight: 500;
+      background: linear-gradient(135deg, var(--gold), var(--purple-mid));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1; letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-secondary); font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.3px; position: relative; padding: 4px 0; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 1.5px; background: linear-gradient(90deg, var(--gold), var(--purple-mid));
+      transition: width 0.3s; border-radius: 2px;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* ===== THEME TOGGLE ===== */
+    .theme-toggle {
+      background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 50%;
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--gold); transition: all 0.3s;
+    }
+    .theme-toggle:hover { border-color: var(--gold); box-shadow: 0 0 16px var(--glow-gold); transform: scale(1.1); }
+
+    /* ===== OVERLAYS ===== */
+    section {
+      position: fixed; inset: 0; z-index: 2000;
+      display: none; overflow-y: auto;
+      padding: 80px 60px 80px;
+      background: var(--space-deep);
+      margin: 0; max-width: none; min-height: 0; border: none;
+      animation: overlayIn 0.5s ease;
+    }
+    section.active { display: flex; flex-direction: column; justify-content: flex-start; }
+    @keyframes overlayIn {
+      from { opacity: 0; transform: scale(0.96) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .section-close {
+      position: fixed; top: 80px; right: 40px; z-index: 2001;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--glass-border); cursor: pointer !important;
+      background: rgba(7,7,26,0.7); color: var(--text-primary);
+      font-size: 1.2rem; transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(12px);
+    }
+    .section-close:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 20px var(--glow-gold); transform: scale(1.1); }
+    .section-inner { max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    #musicToggle {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(7,7,26,0.6); color: var(--text-primary);
+      font-size: 1.1rem; cursor: pointer !important;
+      backdrop-filter: blur(12px); opacity: 0.4;
+      transition: all 0.3s;
+    }
+    #musicToggle:hover { opacity: 0.8 !important; border-color: var(--gold); }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 2.6rem; margin-bottom: 44px; position: relative; display: inline-block;
+      font-weight: 500;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, var(--gold), var(--purple-mid));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-title::after {
+      content: ''; position: absolute; bottom: -8px; left: 0;
+      width: 56px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--purple-mid)); border-radius: 2px;
+    }
+
+    /* ===== EDUCATION TIMELINE ===== */
+    .edu-timeline { position: relative; padding-left: 40px; }
+    .edu-timeline::before {
+      content: ''; position: absolute; left: 14px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--purple-mid), var(--gold));
+      opacity: 0.3;
+    }
+    .edu-node {
+      position: relative; margin-bottom: 32px;
+      background: var(--card-bg); border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 22px 26px 22px 60px;
+      backdrop-filter: blur(8px); transition: all 0.4s;
+    }
+    .edu-node:hover { border-color: var(--gold); box-shadow: 0 0 30px var(--glow-gold); transform: translateX(4px); }
+    .edu-node::before {
+      content: ''; position: absolute; left: -30px; top: 24px;
+      width: 12px; height: 12px;
+      background: var(--gold); border-radius: 50%;
+      border: 2px solid var(--space-deep);
+      box-shadow: 0 0 12px var(--glow-gold);
+    }
+    .edu-node .edu-logo {
+      position: absolute; left: 16px; top: 18px;
+      width: 36px; height: 36px;
+      border-radius: 8px; object-fit: cover;
+      border: 1px solid var(--glass-border);
+      background: var(--card-bg);
+    }
+    .edu-node h3 { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 2px; }
+    .edu-node .edu-meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .edu-node ul { list-style: none; }
+    .edu-node ul li { font-size: 0.85rem; color: var(--text-primary); padding: 2px 0 2px 16px; position: relative; line-height: 1.5; }
+    .edu-node ul li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.55rem; top: 5px; }
+
+    /* ===== CERT ===== */
+    .certs { margin-top: 28px; }
+    .certs h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: 14px; color: var(--gold); }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .cert-card {
+      background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 12px;
+      padding: 14px; text-align: center; transition: all 0.4s; display: flex; flex-direction: column; align-items: center;
+    }
+    .cert-card:hover { border-color: var(--gold); box-shadow: 0 0 20px var(--glow-gold); transform: translateY(-3px); }
+    .cert-card .cert-img {
+      width: 100%; height: 110px; object-fit: cover; border-radius: 8px;
+      margin-bottom: 8px; border: 1px solid var(--glass-border); background: var(--card-bg);
+    }
+    .cert-card a { color: var(--gold); text-decoration: none; font-size: 0.8rem; font-weight: 500; transition: color 0.3s; word-break: break-word; }
+    .cert-card a:hover { color: var(--purple-mid); }
+
+    /* ===== EXPERIENCE ===== */
+    .exp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .exp-col h3 { font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--gold); margin-bottom: 14px; }
+    .exp-item {
+      background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 10px; transition: all 0.4s;
+      font-size: 0.88rem; line-height: 1.5;
+    }
+    .exp-item:hover { border-color: var(--purple-mid); box-shadow: 0 0 20px var(--glow-purple); transform: translateX(4px); }
+    .exp-item strong { color: var(--gold); }
+    .exp-item a { color: var(--gold); text-decoration: none; }
+    .exp-item a:hover { text-decoration: underline; }
+
+    /* ===== TAROT ===== */
+    #tarot { text-align: center; }
+    .tarot-container { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .tarot-intro { font-size: 0.95rem; color: var(--text-secondary); max-width: 480px; line-height: 1.7; }
+    .tarot-spread {
+      display: flex; justify-content: center; align-items: center;
+      gap: 16px; perspective: 1200px;
+      flex-wrap: wrap;
+    }
+    .tarot-spread-card {
+      width: 150px; height: 225px; position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .tarot-spread-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      z-index: 10;
+    }
+    .tarot-spread-card.flipped { transform: rotateY(180deg); }
+    .tarot-spread-card.flipped:hover { transform: rotateY(180deg) translateY(-5px) scale(1.03); }
+    .tarot-spread-card .card-label {
+      position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+      font-size: 0.7rem; color: var(--text-secondary);
+      white-space: nowrap; font-weight: 500;
+    }
+    .tarot-spread-card.disabled { pointer-events: none; opacity: 0.5; }
+    .tarot-spread-card .card-face, .tarot-spread-card .card-back {
+      position: absolute; inset: 0; border-radius: 12px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px; border: 1.5px solid var(--glass-border);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+    .tarot-spread-card .card-back {
+      background: linear-gradient(145deg, #150d30, #2a1a50, #150d30);
+      border-color: var(--gold);
+      box-shadow: 0 0 20px var(--glow-gold);
+    }
+    .tarot-spread-card .card-back::before {
+      content: '✦'; font-size: 2rem; color: var(--gold);
+      text-shadow: 0 0 15px var(--glow-gold);
+    }
+    .tarot-spread-card .card-back .back-pat {
+      position: absolute; inset: 5px; border: 1px solid rgba(232,184,48,0.1); border-radius: 8px;
+    }
+    .tarot-spread-card .card-face {
+      background: linear-gradient(145deg, var(--card-bg), rgba(139,62,176,0.06));
+      transform: rotateY(180deg);
+      border-color: var(--gold);
+    }
+    .tarot-spread-card .card-face .c-num { position: absolute; top: 8px; left: 10px; font-size: 0.6rem; color: var(--text-secondary); font-weight: 600; }
+    .tarot-spread-card .card-face .c-icon { font-size: 2.2rem; margin-bottom: 4px; }
+    .tarot-spread-card .card-face .c-name {
+      font-family: 'Fraunces', serif; font-size: 0.9rem; text-align: center; line-height: 1.2;
+      background: linear-gradient(135deg, var(--gold), var(--purple-mid));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .tarot-spread-card .card-face .c-sub { font-size: 0.6rem; color: var(--text-secondary); margin-top: 2px; text-align: center; }
+    .tarot-result {
+      max-width: 480px; margin: 36px auto 0;
+      opacity: 0; transform: translateY(20px); transition: all 0.6s ease;
+    }
+    .tarot-result.show { opacity: 1; transform: translateY(0); }
+    .tarot-result .card-meaning { font-size: 0.88rem; color: var(--text-primary); line-height: 1.7; margin-bottom: 6px; }
+    .tarot-result .card-keywords { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+    .tarot-result .card-keywords span { padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; background: rgba(232,184,48,0.08); border: 1px solid rgba(232,184,48,0.15); color: var(--gold); }
+    .tarot-result .card-affirmation {
+      font-family: 'Fraunces', serif; font-size: 0.95rem; font-style: italic; color: var(--text-secondary);
+      padding: 10px; border-left: 2px solid var(--gold); margin: 8px 0 14px;
+      background: rgba(232,184,48,0.02); border-radius: 4px;
+    }
+    .tarot-ai-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 22px; border: 1px solid var(--purple-mid); border-radius: 50px;
+      background: rgba(139,62,176,0.08); color: var(--purple-mid);
+      text-decoration: none; font-size: 0.8rem; font-weight: 500;
+      transition: all 0.3s; font-family: 'Sora', sans-serif;
+    }
+    .tarot-ai-btn:hover { background: rgba(139,62,176,0.15); border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 0 20px var(--glow-purple); }
+    .tarot-hint { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; }
+
+    /* ===== CONTACT ===== */
+    #contact { text-align: center; }
+    .contact-statement { font-size: 1rem; color: var(--text-secondary); max-width: 580px; margin: 0 auto 32px; line-height: 1.8; }
+    .resume-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 34px; border: 1.5px solid var(--gold); border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--purple-mid));
+      color: #fff; font-size: 0.95rem; font-weight: 600; text-decoration: none;
+      font-family: 'Sora', sans-serif; margin-bottom: 36px;
+      position: relative; transition: all 0.3s; animation: glow-pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 16px var(--glow-gold), 0 0 32px var(--glow-purple); }
+      50% { box-shadow: 0 0 28px var(--glow-gold), 0 0 56px var(--glow-purple); }
+    }
+    .resume-btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 40px var(--glow-gold), 0 0 80px var(--glow-purple); }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 8px; padding: 10px 18px;
+      background: var(--card-bg); border: 1px solid var(--glass-border); border-radius: 12px;
+      color: var(--text-primary); text-decoration: none; font-size: 0.85rem;
+      transition: all 0.3s; font-weight: 500;
+    }
+    .contact-link:hover { border-color: var(--gold); box-shadow: 0 0 20px var(--glow-gold); transform: translateY(-3px); }
+    .contact-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .contact-link .link-label { font-size: 0.85rem; }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+      display: none; flex-direction: column; gap: 4px;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span { width: 26px; height: 1.5px; background: var(--text-primary); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 4px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -4px); }
+
+    /* ===== PERSONAL ===== */
+    .personal-profile { display: flex; gap: 44px; align-items: flex-start; }
+    .personal-left { flex-shrink: 0; }
+    .personal-pic {
+      width: 300px; height: 300px; border-radius: 20px;
+      object-fit: cover; border: 2px solid var(--gold);
+      box-shadow: 0 0 40px var(--glow-gold), 0 0 80px var(--glow-purple);
+      transition: transform 0.4s;
+    }
+    .personal-pic:hover { transform: scale(1.02); }
+    .personal-right { flex: 1; }
+    .personal-name {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem; font-weight: 600; margin-bottom: 14px; line-height: 1.1;
+      background: linear-gradient(135deg, var(--gold), var(--purple-mid));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .personal-desc {
+      font-size: 0.9rem; color: var(--text-secondary);
+      line-height: 1.8; margin-bottom: 28px; max-width: 600px;
+    }
+    .personal-details {
+      background: var(--card-bg); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 6px 24px;
+      backdrop-filter: blur(8px);
+    }
+    .detail-item {
+      display: flex; padding: 14px 0; border-bottom: 1px solid var(--glass-border);
+      align-items: center;
+    }
+    .detail-item:last-child { border-bottom: none; }
+    .detail-label {
+      font-weight: 600; color: var(--gold); width: 90px; flex-shrink: 0;
+      font-size: 0.88rem; letter-spacing: 0.5px;
+    }
+    .detail-value {
+      font-size: 0.88rem; color: var(--text-primary); flex: 1;
+    }
+    .zodiac-icon { font-size: 1.3rem; margin-right: 4px; display: inline-block; }
+    .detail-hobby { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .detail-hobby .detail-label { padding-top: 4px; }
+    .astro-scene {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(139,62,176,0.06), rgba(232,184,48,0.04));
+      border-radius: 14px; padding: 12px 18px;
+      border: 1px solid rgba(139,62,176,0.1);
+      margin-top: 4px;
+    }
+    .astro-emoji { font-size: 2.8rem; line-height: 1; animation: floatAstro 3s ease-in-out infinite; }
+    @keyframes floatAstro {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .astro-phones { font-size: 2.2rem; line-height: 1; }
+    .astro-notes { display: flex; gap: 2px; font-size: 1.3rem; }
+    .note {
+      animation: noteFloat 2.5s ease-in-out infinite; display: inline-block;
+    }
+    .note:nth-child(2) { animation-delay: 0.4s; }
+    .note:nth-child(3) { animation-delay: 0.8s; }
+    @keyframes noteFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      50% { transform: translateY(-10px) rotate(10deg); opacity: 1; }
+    }
+    .astro-chat-group { display: flex; align-items: center; gap: 4px; font-size: 2rem; }
+    .chat-bubble {
+      animation: chatPulse 2s ease-in-out infinite; display: inline-block;
+    }
+    @keyframes chatPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .ai-icon { animation: aiSpin 4s linear infinite; display: inline-block; }
+    @keyframes aiSpin {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      75% { transform: rotate(-10deg); }
+    }
+    .astro-text {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6;
+      flex-basis: 100%; margin-top: 2px;
+    }
+    .detail-hobby .detail-value { width: 100%; }
+
+    @media (max-width: 768px) {
+      .personal-profile { flex-direction: column; align-items: center; }
+      .personal-pic { width: 220px; height: 220px; }
+      .personal-name { text-align: center; font-size: 2rem; }
+      .personal-desc { text-align: center; }
+      .astro-scene { justify-content: center; }
+    }
+
+    /* ===== REVEAL ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .exp-row { grid-template-columns: 1fr; }
+      section { padding: 80px 24px; }
+      .section-title::after { left: 50%; transform: translateX(-50%); }
+      .section-title { text-align: center; display: block; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(7,7,26,0.95); backdrop-filter: blur(16px);
+        padding: 20px 40px; gap: 14px; border-bottom: 1px solid var(--glass-border);
+      }
+      [data-theme="light"] .nav-links.open { background: rgba(245,240,234,0.97); }
+      .hamburger { display: flex; }
+      nav { padding: 12px 20px; }
+      .globe-title h1 { font-size: 2.2rem; }
+      #globe-container { height: 80vh; }
+      .section-close { top: 16px; right: 16px; width: 36px; height: 36px; font-size: 1rem; }
+      section { padding: 60px 20px 40px; }
+      .tarot-spread-card { width: 120px; height: 180px; }
+    }
+
+    #globe-container {
+      position: relative; width: 100%; height: 100vh; z-index: 1; overflow: hidden;
+    }
+    #globe-container canvas { display: block; }
+    .globe-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 10; pointer-events: none; color: var(--text-secondary);
+      font-size: 0.8rem; opacity: 0.5; text-align: center;
+      animation: hintBounce 3s ease-in-out infinite; letter-spacing: 1px;
+    }
+    @keyframes hintBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.5; }
+      50% { transform: translateX(-50%) translateY(8px); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NEBULAS -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-star" id="cursorStar">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" fill="currentColor" opacity="0.9"/>
+      <path d="M12 4l1.8 5.7L19.5 12l-5.7 1.8L12 19.5l-1.8-5.7L4.5 12l5.7-1.8L12 4z" fill="currentColor" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">✦ Hiền Mai</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#globe-container" class="active">Home</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#personal">Personal</a>
+      <a href="#tarot">Tarot</a>
+      <a href="#contact">Contact</a>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+    </div>
+  </nav>
+
+  <div id="globe-container">
+    <div class="globe-hint">✦ Xoay địa cầu & click vào điểm sáng để khám phá ✦</div>
+  </div>
+
+  <section id="education">
+    <button class="section-close" onclick="hideAllSections()">✕</button>
+    <div class="section-inner">
+      <h2 class="section-title reveal"><span>Education &amp; Certifications</span></h2>
+      <div class="edu-timeline">
+        <div class="edu-node reveal reveal-delay-1">
+          <img class="edu-logo" src="https://drive.google.com/thumbnail?id=1I1XZf1S7Rzby3CKfxG89cPSLfpssLBvy&sz=w120" alt="FTU" onerror="this.style.display='none'">
+          <h3>Foreign Trade University (FTU)</h3>
+          <div class="edu-meta">Hanoi, Vietnam | 2024 – Present</div>
+          <ul>
+            <li>Bachelor of International Business Economics</li>
+            <li>GPA: 3.63/4.0 (Most recent term: 3.88/4.0)</li>
+            <li><strong>DB Global Dream Leader Scholarship</strong> (40M VND) – top academic standing &amp; community leadership (2026)</li>
+            <li><strong>Digital Talent Development Scholarship</strong> – Vietnam National Innovation Center (NIC) (2026)</li>
+            <li>Relevant Coursework: Project Management, Marketing Challenges, Social Entrepreneurship</li>
+          </ul>
+        </div>
+        <div class="edu-node reveal reveal-delay-2">
+          <img class="edu-logo" src="https://drive.google.com/thumbnail?id=1zWo-CA69v7QPAnirjh-VVjxO5NjtHjvh&sz=w120" alt="Nguyen Hue High School" onerror="this.style.display='none'">
+          <h3>Nguyen Hue High School</h3>
+          <div class="edu-meta">Ninh Binh, Vietnam | 2021 – 2024</div>
+          <ul>
+            <li>University Entrance Score: 55.25 (Top 10 highest-scoring Science students)</li>
+            <li>Top 5 highest entrance scores for STEM subjects in Ninh Binh Province</li>
+            <li>Third Prize — Provincial Academic Competition (A00 Block: Math, Physics, Chemistry)</li>
+            <li>HSA: 111/150 | TSA: 64.45/100</li>
+          </ul>
+        </div>
+      </div>
+      <div class="certs">
+        <h3 class="reveal">Certifications</h3>
+        <div class="cert-grid reveal reveal-delay-1">
+          <div class="cert-card">
+            <img class="cert-img" src="https://drive.google.com/thumbnail?id=1fHcOT2yjYvX-KyRjT8PWkQ0BsShq3SFo&sz=w600" alt="Microsoft Office Specialist" onerror="this.style.display='none'">
+            <a href="https://drive.google.com/file/d/1fHcOT2yjYvX-KyRjT8PWkQ0BsShq3SFo/view" target="_blank">Microsoft Office Specialist</a>
+          </div>
+          <div class="cert-card">
+            <img class="cert-img" src="https://drive.google.com/thumbnail?id=1ya7ZAeA7oweBkHzLHWe3NVvBJV91TUp6&sz=w600" alt="M&A Mastercase" onerror="this.style.display='none'">
+            <a href="https://drive.google.com/file/d/1ya7ZAeA7oweBkHzLHWe3NVvBJV91TUp6/view" target="_blank">M&A Mastercase</a>
+          </div>
+          <div class="cert-card">
+            <img class="cert-img" src="https://drive.google.com/thumbnail?id=1HuUAVq-3c8rTVRb3mzfofOMdGGLHkOQN&sz=w600" alt="Project Initiation" onerror="this.style.display='none'">
+            <a href="https://drive.google.com/file/d/1HuUAVq-3c8rTVRb3mzfofOMdGGLHkOQN/view" target="_blank">Project Initiation: Starting a Successful Project</a>
+          </div>
+          <div class="cert-card">
+            <img class="cert-img" src="https://drive.google.com/thumbnail?id=1Bn_lfpUFyqHL3611CAEDQ9rDj-RIRjW_&sz=w600" alt="Foundations of Project Management" onerror="this.style.display='none'">
+            <a href="https://drive.google.com/file/d/1Bn_lfpUFyqHL3611CAEDQ9rDj-RIRjW_/view" target="_blank">Foundations of Project Management</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <button class="section-close" onclick="hideAllSections()">✕</button>
+    <div class="section-inner">
+      <h2 class="section-title reveal"><span>Experience</span></h2>
+      <div class="exp-row">
+        <div class="exp-col">
+          <h3 class="reveal">Academic &amp; Research</h3>
+          <div class="exp-item reveal reveal-delay-1">
+            <strong>Champion</strong>, Impact Business Station (IBS) (2025)
+          </div>
+          <div class="exp-item reveal reveal-delay-2">
+            <strong>Top 30</strong>, E-COMPETE: Digital Entrepreneurship (2025)
+          </div>
+          <div class="exp-item reveal reveal-delay-3">
+            <strong>Published Researcher:</strong> "<a href="https://jos.hueuni.edu.vn/index.php/hujos-ed/article/view/8315" target="_blank">How nostalgic advertising fosters generation z's citizenship behavior: evidence from the Vietnamese FMCG industry based on the S-O-R paradigm</a>" — Hue University Journal of Science: Economics and Development
+          </div>
+          <div class="exp-item reveal reveal-delay-1">
+            <strong>Certificate of Merit</strong> — Vietnam Volunteer Community (VNV) for outstanding contributions<br>
+            <a href="https://drive.google.com/file/d/1nfEFeeIgmGpEQqRw2ORU-9UCfw-h9eFb/view" target="_blank">View Certificate</a>
+          </div>
+        </div>
+        <div class="exp-col">
+          <h3 class="reveal">Extracurricular Activities</h3>
+          <div class="exp-item reveal reveal-delay-1">External Relations — English Club (LOS) — Member</div>
+          <div class="exp-item reveal reveal-delay-2"><strong>Head of Design</strong> — NBC Book Club</div>
+          <div class="exp-item reveal reveal-delay-3">Media Ambassador — "Wing and Wish" Study Abroad Project</div>
+          <div class="exp-item reveal reveal-delay-1">Media Collaborator — Nguoc Organization</div>
+          <div class="exp-item reveal reveal-delay-2">Volunteer — A80 Anniversary Celebration</div>
+          <div class="exp-item reveal reveal-delay-3">External Relations — SBCYC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarot">
+    <button class="section-close" onclick="hideAllSections()">✕</button>
+    <div class="section-inner">
+      <h2 class="section-title reveal" style="text-align:center;display:block;"><span>Today's Tarot</span></h2>
+      <div class="tarot-container reveal">
+        <p class="tarot-intro">
+          Choose a card from the spread below. The universe has a message waiting for you.
+        </p>
+        <div class="tarot-spread" id="tarotSpread">
+          <div class="tarot-spread-card" data-index="0" id="spreadCard0">
+            <div class="card-back"><div class="back-pat"></div></div>
+            <div class="card-face">
+              <span class="c-num" id="scNum0">0</span>
+              <span class="c-icon" id="scIcon0">🌟</span>
+              <span class="c-name" id="scName0">The Fool</span>
+              <span class="c-sub" id="scSub0">new beginnings</span>
+            </div>
+            <span class="card-label">Past</span>
+          </div>
+          <div class="tarot-spread-card" data-index="1" id="spreadCard1">
+            <div class="card-back"><div class="back-pat"></div></div>
+            <div class="card-face">
+              <span class="c-num" id="scNum1">0</span>
+              <span class="c-icon" id="scIcon1">🌟</span>
+              <span class="c-name" id="scName1">The Fool</span>
+              <span class="c-sub" id="scSub1">new beginnings</span>
+            </div>
+            <span class="card-label">Present</span>
+          </div>
+          <div class="tarot-spread-card" data-index="2" id="spreadCard2">
+            <div class="card-back"><div class="back-pat"></div></div>
+            <div class="card-face">
+              <span class="c-num" id="scNum2">0</span>
+              <span class="c-icon" id="scIcon2">🌟</span>
+              <span class="c-name" id="scName2">The Fool</span>
+              <span class="c-sub" id="scSub2">new beginnings</span>
+            </div>
+            <span class="card-label">Future</span>
+          </div>
+        </div>
+        <p class="tarot-hint" id="tarotHint">Tap any card to reveal your reading</p>
+        <div class="tarot-result" id="tarotResult">
+          <div class="card-keywords" id="cardKeywords"></div>
+          <div class="card-meaning" id="cardMeaning"></div>
+          <div class="card-affirmation" id="cardAffirmation"></div>
+          <a class="tarot-ai-btn" id="tarotAiBtn" href="#" target="_blank">
+            ✦ Ask AI for deeper meaning
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <button class="section-close" onclick="hideAllSections()">✕</button>
+    <div class="section-inner">
+      <h2 class="section-title reveal" style="text-align:center;display:block;"><span>Contact</span></h2>
+      <p class="contact-statement reveal reveal-delay-1">
+        I am always open to new opportunities and meaningful collaborations. Let's connect and explore how we can drive growth together!
+      </p>
+      <div class="reveal reveal-delay-2">
+        <a class="resume-btn" href="https://drive.google.com/file/d/1y3GxnCxQCcBe8AFwFm3VVqjT8e8Cu6tg/view?usp=drive_link" target="_blank">
+          Download My Resume
+        </a>
+      </div>
+      <div class="contact-links reveal reveal-delay-3">
+        <a class="contact-link" href="mailto:hienmaidinh2010@gmail.com" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 4L12 13 2 4"/>
+          </svg>
+          <span class="link-label">Gmail</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/mai-dinh-hien-130338322/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <span class="link-label">LinkedIn</span>
+        </a>
+        <a class="contact-link" href="https://www.facebook.com/hienmaidinh2010" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span class="link-label">Facebook</span>
+        </a>
+        <a class="contact-link" href="https://www.instagram.com/dinghmai.20/" target="_blank">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          <span class="link-label">Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="personal">
+    <button class="section-close" onclick="hideAllSections()">✕</button>
+    <div class="section-inner">
+      <h2 class="section-title reveal"><span>Personal</span></h2>
+      <div class="personal-profile reveal reveal-delay-1">
+        <div class="personal-left">
+          <img class="personal-pic" src="https://drive.google.com/thumbnail?id=1_mKgIgnBltKjPBET4k74qq_dDXomc_sV&sz=w600" alt="Đinh Hiền Mai" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><rect fill=%22%235a1a7a%22 width=%22300%22 height=%22300%22/><text fill=%22%23e8b830%22 font-size=%2240%22 x=%22150%22 y=%22160%22 text-anchor=%22middle%22>✨</text></svg>'">
+        </div>
+        <div class="personal-right">
+          <h1 class="personal-name">Đinh Hiền Mai</h1>
+          <p class="personal-desc">My name is Hien Mai Dinh, a sophomore majoring in International Business Economics at Foreign Trade University. In my language, my name represents harmony and new beginnings. That's exactly what I bring to a team: a collaborative spirit and a forward-thinking mindset to drive growth.</p>
+          <div class="personal-details">
+            <div class="detail-item">
+              <span class="detail-label">Birth</span>
+              <span class="detail-value">20 / 10 / 2006</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Zodiac</span>
+              <span class="detail-value"><span class="zodiac-icon">♎</span> Libra</span>
+            </div>
+            <div class="detail-item detail-hobby">
+              <span class="detail-label">Hobby</span>
+              <div class="detail-value">
+                <div class="astro-scene">
+                  <span class="astro-emoji">👩‍🚀</span>
+                  <span class="astro-phones">🎧</span>
+                  <div class="astro-notes">
+                    <span class="note">🎵</span>
+                    <span class="note">♪</span>
+                    <span class="note">♫</span>
+                  </div>
+                  <div class="astro-chat-group">
+                    <span class="chat-bubble">💬</span>
+                    <span class="ai-icon">🤖</span>
+                  </div>
+                  <p class="astro-text">Just a creative soul who finds joy in drawing while listening to good music, and gets lost in captivating stories. When I need to focus, I love filming study time-lapses to stay motivated. And on quiet nights? You can find me chatting with AI about literally everything.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ===== THEME =====
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+
+    // ===== CURSOR =====
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorStar = document.getElementById('cursorStar');
+    const trails = [], MAX_TRAILS = 10;
+    document.addEventListener('mousemove', (e) => {
+      const x = e.clientX, y = e.clientY;
+      cursorDot.style.left = x + 'px'; cursorDot.style.top = y + 'px';
+      cursorStar.style.left = x + 'px'; cursorStar.style.top = y + 'px';
+      const trail = document.createElement('div');
+      trail.className = 'trail';
+      trail.style.left = x + 'px'; trail.style.top = y + 'px';
+      document.body.appendChild(trail);
+      trails.push(trail);
+      if (trails.length > MAX_TRAILS) { const old = trails.shift(); if (old.parentNode) old.remove(); }
+      setTimeout(() => { if (trail.parentNode) { trail.style.opacity = '0'; setTimeout(() => trail.remove(), 400); } }, 80);
+    });
+    document.querySelectorAll('a, button, input, .clickable, .resume-btn, .contact-link, .cert-card, .edu-node, .exp-item').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorDot.classList.add('active'));
+      el.addEventListener('mouseleave', () => cursorDot.classList.remove('active'));
+    });
+    document.addEventListener('mouseleave', () => { cursorDot.style.opacity = '0'; cursorStar.style.opacity = '0'; });
+    document.addEventListener('mouseenter', () => { cursorDot.style.opacity = '1'; cursorStar.style.opacity = '1'; });
+
+    // ===== NAVIGATION =====
+    const navLinks = document.querySelectorAll('.nav-links a');
+    function updateActiveLink() {
+      const activeSection = document.querySelector('section.active');
+      const current = activeSection ? activeSection.id : 'globe-container';
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }
+    // Override showSection/hideAllSections to update nav + trigger reveals
+    const origShow = window.showSection;
+    window.showSection = function(id) {
+      if (origShow) origShow(id);
+      setTimeout(() => {
+        updateActiveLink();
+        const el = document.getElementById(id);
+        if (el) el.querySelectorAll('.reveal').forEach(r => r.classList.add('visible'));
+      }, 150);
+    };
+    const origHide = window.hideAllSections;
+    window.hideAllSections = function() {
+      if (origHide) origHide();
+      setTimeout(updateActiveLink, 100);
+    };
+    updateActiveLink();
+
+    // ===== HAMBURGER =====
+    const hamburger = document.getElementById('hamburger');
+    const navLinksContainer = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinksContainer.classList.toggle('open');
+    });
+    navLinks.forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinksContainer.classList.remove('open');
+    }));
+
+    // ===== REVEAL =====
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // ===== TAROT — 3-CARD SPREAD =====
+    const MAJOR_ARCANA = [
+      { id: 0, name: 'The Fool', icon: '🌟', sub: 'new beginnings, innocence', keywords: ['spontaneity', 'adventure', 'trust'], meaning: 'A day to embrace the unknown. Take a leap of faith and trust the journey ahead. The universe is opening a new path for you.', affirmation: 'I welcome new beginnings with an open heart and fearless spirit.' },
+      { id: 1, name: 'The Magician', icon: '✨', sub: 'willpower, skill', keywords: ['manifestation', 'resourcefulness', 'power'], meaning: 'You have all the tools you need. Today your skills and talents are aligned to create something remarkable.', affirmation: 'I have the power to turn my visions into reality.' },
+      { id: 2, name: 'The High Priestess', icon: '🔮', sub: 'intuition, mystery', keywords: ['inner wisdom', 'dreams', 'subconscious'], meaning: 'Trust your intuition today. The answers you seek lie within. Listen to the quiet voice of your inner knowing.', affirmation: 'I trust my inner guidance and wisdom.' },
+      { id: 3, name: 'The Empress', icon: '🌿', sub: 'abundance, nurture', keywords: ['fertility', 'beauty', 'nature'], meaning: 'A day of abundance and creativity. Nurture yourself and others. Growth is flowing naturally all around you.', affirmation: 'I am surrounded by abundance and beauty.' },
+      { id: 4, name: 'The Emperor', icon: '👑', sub: 'authority, structure', keywords: ['stability', 'leadership', 'discipline'], meaning: 'Take charge today. Your leadership and structure will bring order to chaos. Be firm yet fair in your decisions.', affirmation: 'I lead with strength, wisdom, and integrity.' },
+      { id: 5, name: 'The Hierophant', icon: '📿', sub: 'wisdom, tradition', keywords: ['mentorship', 'beliefs', 'conformity'], meaning: 'Seek guidance from a mentor or trusted source. Traditional wisdom holds the key to today\'s challenges.', affirmation: 'I honor the wisdom of those who came before me.' },
+      { id: 6, name: 'The Lovers', icon: '💞', sub: 'love, harmony', keywords: ['relationships', 'choices', 'alignment'], meaning: 'A meaningful connection or choice awaits. Follow your heart and let love guide your decisions today.', affirmation: 'I choose from love in all my relationships.' },
+      { id: 7, name: 'The Chariot', icon: '🏛️', sub: 'determination, victory', keywords: ['willpower', 'ambition', 'control'], meaning: 'Stay focused and driven. You have the strength to overcome any obstacle. Victory is within reach.', affirmation: 'I am focused, determined, and victorious.' },
+      { id: 8, name: 'Strength', icon: '🦁', sub: 'courage, inner power', keywords: ['bravery', 'patience', 'compassion'], meaning: 'True strength comes from within. Face challenges with gentle courage and quiet confidence.', affirmation: 'I possess the courage and strength to overcome anything.' },
+      { id: 9, name: 'The Hermit', icon: '🏮', sub: 'solitude, reflection', keywords: ['introspection', 'wisdom', 'solitude'], meaning: 'A day for quiet reflection. Step back from the noise and seek answers in solitude. Inner light will guide you.', affirmation: 'I find clarity in stillness and solitude.' },
+      { id: 10, name: 'Wheel of Fortune', icon: '🎡', sub: 'destiny, cycles', keywords: ['change', 'luck', 'turning point'], meaning: 'Change is coming — and it\'s bringing good fortune. Embrace the cycles of life and trust the timing.', affirmation: 'I flow gracefully with the cycles of life.' },
+      { id: 11, name: 'Justice', icon: '⚖️', sub: 'fairness, truth', keywords: ['balance', 'accountability', 'karma'], meaning: 'Fairness and truth prevail. A decision or outcome will bring balance back into your life.', affirmation: 'I seek truth and act with fairness.' },
+      { id: 12, name: 'The Hanged Man', icon: '🪢', sub: 'surrender, new perspective', keywords: ['pause', 'sacrifice', 'release'], meaning: 'Pause and see things from a new angle. Surrender is not defeat — it\'s the path to enlightenment.', affirmation: 'I release control and see the world anew.' },
+      { id: 13, name: 'Death', icon: '💀', sub: 'transformation, endings', keywords: ['change', 'rebirth', 'transition'], meaning: 'An ending makes way for a new beginning. Release what no longer serves you. Transformation is here.', affirmation: 'I welcome transformation and new beginnings.' },
+      { id: 14, name: 'Temperance', icon: '⚗️', sub: 'balance, moderation', keywords: ['patience', 'harmony', 'healing'], meaning: 'Find balance in all things. Blend opposing forces with grace and patience. Healing is in progress.', affirmation: 'I create harmony and balance in my life.' },
+      { id: 15, name: 'The Devil', icon: '😈', sub: 'shadow, attachment', keywords: ['addiction', 'materialism', 'liberation'], meaning: 'Face your shadows with awareness. You have the power to break free from what binds you.', affirmation: 'I release attachments and reclaim my freedom.' },
+      { id: 16, name: 'The Tower', icon: '🗼', sub: 'upheaval, revelation', keywords: ['sudden change', 'awakening', 'chaos'], meaning: 'A sudden shake-up clears the way for something new. Stay grounded through the chaos.', affirmation: 'I stand strong through every storm.' },
+      { id: 17, name: 'The Star', icon: '⭐', sub: 'hope, inspiration', keywords: ['healing', 'serenity', 'purpose'], meaning: 'A moment of peace and inspiration. The universe is guiding you with hope. Trust the light within.', affirmation: 'I am guided by hope and inspired by the stars.' },
+      { id: 18, name: 'The Moon', icon: '🌙', sub: 'illusion, fear', keywords: ['uncertainty', 'subconscious', 'dreams'], meaning: 'Things are not as they seem. Trust your instincts through the fog. Clarity will come with the dawn.', affirmation: 'I trust myself even when the path is unclear.' },
+      { id: 19, name: 'The Sun', icon: '☀️', sub: 'joy, success', keywords: ['vitality', 'happiness', 'achievement'], meaning: 'A day of radiance and joy! Celebrate your successes and share your light with others.', affirmation: 'I shine brightly and celebrate my joy.' },
+      { id: 20, name: 'Judgement', icon: '📯', sub: 'rebirth, inner calling', keywords: ['awakening', 'purpose', 'absolution'], meaning: 'A calling is stirring within you. Rise to meet your higher purpose. The time for action is now.', affirmation: 'I answer the call of my true purpose.' },
+      { id: 21, name: 'The World', icon: '🌍', sub: 'completion, fulfillment', keywords: ['accomplishment', 'wholeness', 'travel'], meaning: 'A cycle completes with joy and fulfillment. Celebrate how far you\'ve come. The world is yours.', affirmation: 'I am whole, complete, and ready for new adventures.' }
+    ];
+
+    const spreadCards = document.querySelectorAll('.tarot-spread-card');
+    const tarotResult = document.getElementById('tarotResult');
+    const tarotHint = document.getElementById('tarotHint');
+    const cardKeywords = document.getElementById('cardKeywords');
+    const cardMeaning = document.getElementById('cardMeaning');
+    const cardAffirmation = document.getElementById('cardAffirmation');
+    const tarotAiBtn = document.getElementById('tarotAiBtn');
+    let chosen = false;
+
+    // Assign unique random cards to each position
+    function shuffleDeck() {
+      const pool = [...MAJOR_ARCANA];
+      const picks = [];
+      for (let i = 0; i < 3; i++) {
+        const idx = Math.floor(Math.random() * pool.length);
+        picks.push(pool[idx]);
+        pool.splice(idx, 1);
+      }
+      return picks;
+    }
+
+    let cards = shuffleDeck();
+
+    spreadCards.forEach((el, i) => {
+      const c = cards[i];
+      el.querySelector('.c-num').textContent = c.id;
+      el.querySelector('.c-icon').textContent = c.icon;
+      el.querySelector('.c-name').textContent = c.name;
+      el.querySelector('.c-sub').textContent = c.sub;
+
+      el.addEventListener('click', function() {
+        if (chosen) return;
+        chosen = true;
+
+        // Disable unclicked cards
+        spreadCards.forEach(card => {
+          if (card !== el) card.classList.add('disabled');
+        });
+
+        // Flip the chosen card
+        el.classList.add('flipped');
+
+        // Show result
+        setTimeout(() => {
+          const card = cards[i];
+          const label = el.querySelector('.card-label').textContent;
+          cardKeywords.innerHTML = card.keywords.map(k => '<span>' + k + '</span>').join('');
+          cardMeaning.textContent = '[' + label + '] ' + card.meaning;
+          cardAffirmation.textContent = '"' + card.affirmation + '"';
+          tarotAiBtn.href = 'https://chatgpt.com?q=Please+interpret+the+Tarot+card+' + encodeURIComponent(card.name) + '+in+' + encodeURIComponent(label) + '+position.+Meaning:' + encodeURIComponent(card.meaning) + '+Affirmation:' + encodeURIComponent(card.affirmation);
+          tarotHint.textContent = 'Refresh page to draw again';
+          tarotResult.classList.add('show');
+        }, 500);
+      });
+    });
+  </script>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicToggle" aria-label="Toggle music">♫</button>
+
+  <script type="module" src="globe.js"></script>
+  <script>
+    // ===== MUSIC TOGGLE =====
+    const musicToggle = document.getElementById('musicToggle');
+    const bgMusic = document.getElementById('bgMusic');
+    let musicPlaying = false;
+    musicToggle.addEventListener('click', () => {
+      if (musicPlaying) { bgMusic.pause(); musicToggle.textContent = '♫'; musicToggle.style.opacity = '0.4'; }
+      else { bgMusic.play().catch(() => {}); musicToggle.textContent = '♩'; musicToggle.style.opacity = '0.8'; }
+      musicPlaying = !musicPlaying;
+    });
+
+    // ===== NAV OVERLAY SUPPORT =====
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        if (id === 'globe-container') { hideAllSections(); return; }
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); showSection(id); }
+      });
+    });
+
+    // ===== OVERLAY CLOSE ON ESC =====
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideAllSections();
+    });
+  </script>
+</body>
+</html>
